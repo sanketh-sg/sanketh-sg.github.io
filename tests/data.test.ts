@@ -11,11 +11,11 @@ test('profile has the confirmed contact facts and no résumé yet', () => {
   assert.equal(profile.resumeUrl, undefined);
 });
 
-test('prost-go is featured, then the three main projects in order', () => {
-  assert.ok(featured.name.startsWith('prost-go'));
+test('aws-serverless is featured, then the four main projects in order', () => {
+  assert.ok(featured.name.startsWith('aws-serverless'));
   assert.deepEqual(
     projects.map((p) => p.repo),
-    ['prost', 'aws-serverless', 'buy-or-wait-financial-decision-agent', 'deutsch-lehrer'].map(gh),
+    ['prost-go', 'prost', 'buy-or-wait-financial-decision-agent', 'deutsch-lehrer'].map(gh),
   );
   assert.equal(projects[3].live, 'https://deutsch-lehrer-kqw3.vercel.app');
 });
@@ -65,7 +65,7 @@ test('copy uses conservative numbers and has no placeholders', () => {
 test('every card has a glow colour from its core language', () => {
   const glows = [featured, ...projects].map((p) => p.glow);
   for (const g of glows) assert.match(g, /^#[0-9a-f]{6}$/i);
-  assert.deepEqual(glows, ['#00ADD8', '#F89820', '#3178C6', '#FFD43B', '#3178C6']); // Go, Java, TypeScript, Python, TypeScript
+  assert.deepEqual(glows, ['#3178C6', '#00ADD8', '#F89820', '#FFD43B', '#3178C6']); // TypeScript, Go, Java, Python, TypeScript
 });
 
 test('skills glow in their brand colour, unknown ones in neutral stone', () => {

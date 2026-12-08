@@ -121,23 +121,38 @@ export const about: string[] = [
 ];
 
 export const featured: Project = {
-  name: 'prost-go: Microservices e-commerce platform',
-  tagline: 'Five Go services behind a GraphQL gateway, talking over RabbitMQ.',
-  hard: 'Distributed checkout without a distributed transaction: saga orchestration with compensating actions that release reserved stock when a step fails.',
+  name: 'aws-serverless: Food-delivery backend on AWS',
+  tagline: '16 Lambda functions, 3 REST APIs and 6 DynamoDB tables, built by hand across five integration patterns: sync, idempotent, async, polling and streaming.',
+  hard: 'No duplicate orders on retries: idempotent order placement with Powertools and DynamoDB conditional writes.',
   points: [
-    'Five components: Users, Products, Cart, Orders and a GraphQL gateway.',
-    'Database-per-service across four PostgreSQL schemas.',
-    'Transactional Outbox so database writes and events commit together.',
-    'Dead-letter queues, retries and idempotency keys for failed messages.',
-    'JWT authentication in a dedicated Users service.',
+    'API Gateway wired straight to EventBridge and SQS through mapping templates, so write paths need no Lambda.',
+    'Partial-batch failure handling, so one bad SQS message no longer retries a batch of 10.',
+    'Least privilege: PowerUserAccess cut to one lambda:InvokeFunction permission; every route behind Cognito JWT auth.',
+    '54 unit and integration tests that exposed 8 bugs in the AWS reference implementation.',
+    'Silent failures (API returned 200, nothing saved) traced through CloudWatch metrics and logs to their root causes.',
   ],
-  tags: ['Go', 'GraphQL', 'RabbitMQ', 'PostgreSQL', 'Redis', 'Docker Compose', 'Vue 3'],
-  glow: lang.go,
-  repo: gh('prost-go'),
-  note: 'Vue frontend in progress.',
+  tags: ['TypeScript', 'AWS Lambda', 'API Gateway', 'DynamoDB', 'EventBridge / SQS / SNS', 'Kinesis', 'Cognito'],
+  glow: lang.typescript,
+  repo: gh('aws-serverless'),
 };
 
 export const projects: Project[] = [
+  {
+    name: 'prost-go: Microservices e-commerce platform',
+    tagline: 'Five Go services behind a GraphQL gateway, talking over RabbitMQ.',
+    hard: 'Distributed checkout without a distributed transaction: saga orchestration with compensating actions that release reserved stock when a step fails.',
+    points: [
+      'Five components: Users, Products, Cart, Orders and a GraphQL gateway.',
+      'Database-per-service across four PostgreSQL schemas.',
+      'Transactional Outbox so database writes and events commit together.',
+      'Dead-letter queues, retries and idempotency keys for failed messages.',
+      'JWT authentication in a dedicated Users service.',
+    ],
+    tags: ['Go', 'GraphQL', 'RabbitMQ', 'PostgreSQL', 'Redis', 'Docker Compose', 'Vue 3'],
+    glow: lang.go,
+    repo: gh('prost-go'),
+    note: 'Vue frontend in progress.',
+  },
   {
     name: 'prost: Spring Boot e-commerce',
     tagline: 'A server-rendered beverage shop with real checkout rules.',
@@ -150,20 +165,6 @@ export const projects: Project[] = [
     tags: ['Spring Boot 3.5', 'Spring Security', 'JPA', 'PostgreSQL', 'Flyway', 'Thymeleaf', 'Tailwind'],
     glow: lang.java,
     repo: gh('prost'),
-  },
-  {
-    name: 'aws-serverless: Food-delivery backend on AWS',
-    tagline: '16 Lambda functions, 3 REST APIs and 6 DynamoDB tables, built by hand across five integration patterns.',
-    hard: 'No duplicate orders on retries: idempotent order placement with Powertools and DynamoDB conditional writes.',
-    points: [
-      'API Gateway wired straight to EventBridge and SQS through mapping templates, so write paths need no Lambda.',
-      'Partial-batch failure handling, so one bad SQS message no longer retries a batch of 10.',
-      'Least privilege: PowerUserAccess cut to one lambda:InvokeFunction permission; every route behind Cognito JWT auth.',
-      '54 unit and integration tests that exposed 8 bugs in the AWS reference implementation.',
-    ],
-    tags: ['TypeScript', 'AWS Lambda', 'API Gateway', 'DynamoDB', 'EventBridge / SQS / SNS', 'Kinesis', 'Cognito'],
-    glow: lang.typescript,
-    repo: gh('aws-serverless'),
   },
   {
     name: 'Buy or Wait: AI financial decision agent',
