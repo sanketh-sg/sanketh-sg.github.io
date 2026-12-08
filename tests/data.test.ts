@@ -15,9 +15,9 @@ test('prost-go is featured, then the three main projects in order', () => {
   assert.ok(featured.name.startsWith('prost-go'));
   assert.deepEqual(
     projects.map((p) => p.repo),
-    ['prost', 'buy-or-wait-financial-decision-agent', 'deutsch-lehrer'].map(gh),
+    ['prost', 'aws-serverless', 'buy-or-wait-financial-decision-agent', 'deutsch-lehrer'].map(gh),
   );
-  assert.equal(projects[2].live, 'https://deutsch-lehrer-kqw3.vercel.app');
+  assert.equal(projects[3].live, 'https://deutsch-lehrer-kqw3.vercel.app');
 });
 
 test('every defined link is absolute and non-empty', () => {
@@ -34,11 +34,11 @@ test('message router links its repo', () => {
   assert.equal(router?.repo, gh('message-notification-router'));
 });
 
-test('experience is one Cognizant entry with three groups, platforms included', () => {
+test('experience is one Cognizant entry with four groups, platforms included', () => {
   assert.equal(experience.company, 'Cognizant Technology Solutions');
   assert.equal(experience.period, 'Nov 2017 to Sep 2022');
   assert.deepEqual(experience.groups.map((g) => g.title), [
-    'Applications & delivery', 'Genesys Cloud CX & integrations', 'Cisco & Microsoft UC platforms',
+    'Applications & delivery', 'Genesys Cloud CX & integrations', 'Amazon Connect & AWS', 'Cisco & Microsoft UC platforms',
   ]);
 });
 
@@ -65,7 +65,7 @@ test('copy uses conservative numbers and has no placeholders', () => {
 test('every card has a glow colour from its core language', () => {
   const glows = [featured, ...projects].map((p) => p.glow);
   for (const g of glows) assert.match(g, /^#[0-9a-f]{6}$/i);
-  assert.deepEqual(glows, ['#00ADD8', '#F89820', '#FFD43B', '#3178C6']); // Go, Java, Python, TypeScript
+  assert.deepEqual(glows, ['#00ADD8', '#F89820', '#3178C6', '#FFD43B', '#3178C6']); // Go, Java, TypeScript, Python, TypeScript
 });
 
 test('skills glow in their brand colour, unknown ones in neutral stone', () => {
@@ -100,13 +100,13 @@ test('education lists the Bamberg master with its thesis, and the BSc', () => {
 });
 
 test('certifications are listed and case studies are gone', () => {
-  assert.deepEqual(site.certifications.map((c) => c.period), ['2025', '2019 to 2021']);
+  assert.deepEqual(site.certifications.map((c) => c.period), ['2026', '2026', '2025', '2019 to 2021']);
   assert.equal('caseStudies' in site, false);
 });
 
 test('intro reads as three lines and cap-ramp is replaced', () => {
   assert.deepEqual(profile.subline, [
-    'Backend and Contact Center Engineer · Java/Spring Boot, Go, Python, TypeScript',
+    'Backend and Contact Center Engineer · Java/Spring Boot, Go, Python, TypeScript, AWS serverless',
     '5 years at Cognizant',
     'Currently living in Bamberg, Germany',
   ]);

@@ -92,7 +92,7 @@ test('every image has alt text', () => {
 });
 
 test('project cards carry their glow colour and an eclipse hover style', () => {
-  assert.equal(count(/<article[^>]*class="[^"]*glow-card[^>]*style="--glow:\s*#[0-9A-Fa-f]{6}/g), 4);
+  assert.equal(count(/<article[^>]*class="[^"]*glow-card[^>]*style="--glow:\s*#[0-9A-Fa-f]{6}/g), 5);
   assert.match(css, /\.glow-card:(hover|focus-within)[^{]*\{[^}]*box-shadow[^}]*var\(--glow\)/);
 });
 
